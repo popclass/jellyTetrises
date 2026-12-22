@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f3ff">
+  <title>젤리팝! · 말랑말랑 블록 퍼즐</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="arcade">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div><h1>젤리<span>팝!</span></h1><p>말랑말랑 블록 퍼즐</p></div>
+      </div>
+      <div class="header-actions">
+        <div class="best"><span class="best-star" aria-hidden="true">★</span><div><span>최고 점수</span><strong id="best-score">0</strong></div></div>
+        <button class="icon-button" id="sound-button" title="소리 끄기" aria-label="소리 끄기" aria-pressed="true"><span id="sound-icon" aria-hidden="true">♫</span></button>
+      </div>
+    </header>
+
+    <div class="game-layout">
+      <aside class="left-panel">
+        <section class="card score-card" aria-label="게임 기록">
+          <div class="card-label">현재 점수</div>
+          <strong class="score-number" id="score">0</strong>
+          <div class="score-divider"></div>
+          <div class="stats-row"><div><span>레벨</span><strong id="level">01</strong></div><div><span>줄 제거</span><strong id="lines">00</strong></div></div>
+          <div class="progress-track"><div id="level-progress"></div></div>
+          <span class="progress-caption" id="progress-caption">다음 레벨까지 10줄</span>
+        </section>
+        <section class="card hold-card">
+          <div class="section-heading"><h2>보관</h2><kbd>C</kbd></div>
+          <div class="preview-well" id="hold-preview" aria-label="보관 블록"><span class="empty-preview">비어 있어요</span></div>
+        </section>
+        <div class="tip-card"><div class="tiny-jelly" aria-hidden="true"><span></span></div><p>가득 채운 줄을<br>시원하게 팝!</p></div>
+      </aside>
+
+      <section class="play-panel" aria-label="젤리팝 게임">
+        <div class="board-top"><span><i class="status-dot" id="status-dot"></i><span id="game-status">플레이 준비</span></span><span class="board-level" id="board-level">LEVEL 01</span></div>
+        <div class="board-frame">
+          <div id="board" class="board" role="img" aria-label="젤리 블록 게임판"></div>
+          <div id="effects" class="effects" aria-hidden="true"></div>
+          <div id="toast" class="toast" aria-live="polite"></div>
+          <div class="game-overlay" id="overlay">
+            <div class="overlay-content">
+              <div class="overlay-jelly" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <h2 id="overlay-title">젤리 한 판?</h2>
+              <p id="overlay-text">달콤한 젤리를<br>차곡차곡 쌓아 보세요!</p>
+              <button class="primary-button" id="overlay-button">게임 시작 <span aria-hidden="true">▶</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="board-bottom"><button class="action-button" id="pause-button"><span aria-hidden="true">Ⅱ</span> <span id="pause-label">일시정지</span></button><button class="action-button" id="restart-button"><span aria-hidden="true">↻</span> 다시 시작</button></div>
+      </section>
+
+      <aside class="right-panel">
+        <section class="card next-card">
+          <div class="section-heading"><h2>다음 젤리</h2><span class="next-icon" aria-hidden="true">↴</span></div>
+          <div id="next-previews" class="next-previews" aria-label="다음 블록"></div>
+        </section>
+        <section class="card controls-card">
+          <h2>조작 방법</h2>
+          <dl><div><dt>이동</dt><dd><kbd>←</kbd><kbd>→</kbd></dd></div><div><dt>회전</dt><dd><kbd>↑</kbd></dd></div><div><dt>빠르게 내리기</dt><dd><kbd>↓</kbd></dd></div><div><dt>즉시 떨어뜨리기</dt><dd><kbd class="space-key">Space</kbd></dd></div><div><dt>보관</dt><dd><kbd>C</kbd></dd></div><div><dt>일시정지</dt><dd><kbd>P</kbd></dd></div></dl>
+        </section>
+      </aside>
+    </div>
+
+    <div class="touch-controls" aria-label="터치 조작">
+      <button data-control="hold" aria-label="보관">C</button>
+      <button data-control="left" aria-label="왼쪽">←</button>
+      <button data-control="rotate" aria-label="회전">↻</button>
+      <button data-control="right" aria-label="오른쪽">→</button>
+      <button data-control="down" aria-label="아래">↓</button>
+      <button data-control="drop" aria-label="즉시 떨어뜨리기">⇊</button>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
